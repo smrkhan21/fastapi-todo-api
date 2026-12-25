@@ -7,7 +7,7 @@ app = FastAPI(title="TODO API")
 
 todos = []
 
-counter = count(0)
+counter = count(1)
 
 
 class TodoCreate(BaseModel):
@@ -18,7 +18,7 @@ class TodoCreate(BaseModel):
 
 @app.post("/todos", status_code=status.HTTP_201_CREATED)
 def create_todo(todo: TodoCreate):
-    new_todo = {"id": next(counter) + 1, **todo.model_dump()}
+    new_todo = {"id": next(counter), **todo.model_dump()}
     todos.append(new_todo)
     return new_todo
 
@@ -28,7 +28,7 @@ def get_todos():
     return todos
 
 
-@app.get("/todo/{todo_id}")
+@app.get("/todos/{todo_id}")
 def get_todo(todo_id: int):
     for todo in todos:
         if todo["id"] == todo_id:
