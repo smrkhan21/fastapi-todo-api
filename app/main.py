@@ -24,8 +24,14 @@ def create_todo(todo: TodoCreate):
 
 
 @app.get("/todos")
-def get_todos():
-    return todos
+def get_todos(search: str | None = None, completed: bool | None = None):
+    result = todos
+    if search is not None:
+        result = [todo for todo in result if search.lower() in todo["title"].lower()]
+    if completed is not None:
+        result = [todo for todo in result if todo["completed"] == completed]
+
+    return result
 
 
 @app.get("/todos/{todo_id}")
