@@ -16,14 +16,20 @@ class TodoCreate(BaseModel):
     completed: bool = False
 
 
-@app.post("/todos", status_code=status.HTTP_201_CREATED)
+class TodoResponse(BaseModel):
+    id: int
+    title: str
+    completed: bool
+
+
+@app.post("/todos", response_model=TodoResponse, status_code=status.HTTP_201_CREATED)
 def create_todo(todo: TodoCreate):
-    new_todo = {"id": next(counter), **todo.model_dump()}
+    new_todo = {"id": next(counter), **todo.model_dump(), "internal_note": "secret"}
     todos.append(new_todo)
     return new_todo
 
 
-@app.get("/todos")
+@app.get("/todos", response_model=list[TodoResponse])
 def get_todos(search: str | None = None, completed: bool | None = None):
     result = todos
     if search is not None:
@@ -34,7 +40,7 @@ def get_todos(search: str | None = None, completed: bool | None = None):
     return result
 
 
-@app.get("/todos/{todo_id}")
+@app.get("/todos/{todo_id}", response_model=TodoResponse)
 def get_todo(todo_id: int):
     for todo in todos:
         if todo["id"] == todo_id:
