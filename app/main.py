@@ -53,6 +53,12 @@ def update_todo(todo_id: int, data: TodoCreate):
     return todo
 
 
+@app.delete("/todos/{todo_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_todo(todo_id: int):
+    todo = find_todo(todo_id)
+    todos.remove(todo)
+
+
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
