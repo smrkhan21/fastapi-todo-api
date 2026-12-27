@@ -27,6 +27,11 @@ def test_get_missing_todo_returns_404():
     assert response.json() == {"detail": "Todo not found"}
 
 
+def test_blank_title_returns_422():
+    response = client.post("/todos", json={"title": "  "})
+    assert response.status_code == 422
+
+
 def test_filter_completed_todos():
     client.post("/todos", json={"title": "Learn FastAPI", "completed": True})
     client.post("/todos", json={"title": "Buy milk", "completed": False})
