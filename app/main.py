@@ -24,7 +24,7 @@ class TodoResponse(BaseModel):
 
 @app.post("/todos", response_model=TodoResponse, status_code=status.HTTP_201_CREATED)
 def create_todo(todo: TodoCreate):
-    new_todo = {"id": next(counter), **todo.model_dump(), "internal_note": "secret"}
+    new_todo = {"id": next(counter), **todo.model_dump()}
     todos.append(new_todo)
     return new_todo
 
@@ -63,9 +63,9 @@ def home():
     return {"message": "Welcome to Todo API", "version": "1.0"}
 
 
-def find_todo(id: int):
+def find_todo(todo_id: int):
     for todo in todos:
-        if todo["id"] == id:
+        if todo["id"] == todo_id:
             return todo
 
     raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Todo not found")
