@@ -42,11 +42,15 @@ def get_todos(search: str | None = None, completed: bool | None = None):
 
 @app.get("/todos/{todo_id}", response_model=TodoResponse)
 def get_todo(todo_id: int):
-    for todo in todos:
-        if todo["id"] == todo_id:
-            return todo
+    todo = find_todo(todo_id)
+    return todo
 
-    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Todo not found")
+
+@app.put("/todos/{todo_id}", response_model=TodoResponse)
+def update_todo(todo_id: int, data: TodoCreate):
+    todo = find_todo(todo_id)
+    todo.update(data.model_dump())
+    return todo
 
 
 @app.get("/health")
@@ -57,3 +61,11 @@ def health_check():
 @app.get("/")
 def home():
     return {"message": "Welcome to Todo API", "version": "1.0"}
+
+
+def find_todo(id: int):
+    for todo in todos:
+        if todo["id"] == id:
+            return todo
+
+    raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Todo not found")
