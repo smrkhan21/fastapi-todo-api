@@ -1,7 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app, todos
+from app.main import app
+from app.service import todos
 
 client = TestClient(app)
 
@@ -62,4 +63,25 @@ def test_delete_todo_removes_it():
     get_response = client.get(f"/todos/{todo_id}")
 
     assert delete_response.status_code == 204
+    assert get_response.status_code == 404
+
+
+def test_update_missing_todo_returns_404():
+    todo_id = 999
+
+    response = client.put(
+        f"/todos/{todo_id}", json={"title": "New title", "completed": True}
+    )
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Todo not found"}
+
+
+def test_delete_missing_todo_returns_404():
+    todo_id = 999
+
+    delete_response = client.delete(f"/todos/{todo_id}")
+    get_response = client.get(f"/todos/{todo_id}")
+
+    assert delete_response.status_code == 404
     assert get_response.status_code == 404
