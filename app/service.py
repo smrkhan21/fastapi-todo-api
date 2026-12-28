@@ -1,6 +1,6 @@
 from itertools import count
 
-from app.schemas import TodoCreate
+from app.schemas import TodoCreate, TodoResponse
 
 todos = []
 counter = count(1)
@@ -34,12 +34,10 @@ def get_todo(todo_id: int):
     return todo
 
 
-def update_todo(todo_id: int, data: TodoCreate):
-    todo = find_todo(todo_id)
+def update_todo(todo: TodoResponse, data: TodoCreate):
     todo.update(data.model_dump())
     return todo
 
 
-def delete_todo(todo_id: int):
-    todo = find_todo(todo_id)
+def delete_todo(todo: TodoResponse):
     todos.remove(todo)

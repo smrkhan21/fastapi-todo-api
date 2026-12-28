@@ -30,9 +30,11 @@ def get_todo(todo_id: int):
 
 @router.put("/{todo_id}", response_model=TodoResponse)
 def update_todo(todo_id: int, data: TodoCreate):
-    return service.update_todo(todo_id, data)
+    todo = get_todo_or_404(todo_id)
+    return service.update_todo(todo, data)
 
 
 @router.delete("/{todo_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_todo(todo_id: int):
-    return service.delete_todo(todo_id)
+    todo = get_todo_or_404(todo_id)
+    return service.delete_todo(todo)
