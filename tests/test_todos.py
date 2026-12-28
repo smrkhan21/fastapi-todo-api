@@ -1,7 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app, todos
+from app.main import app
+from app.service import todos
 
 client = TestClient(app)
 
